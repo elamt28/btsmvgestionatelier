@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ratios et Indicateurs - Gestion d'Atelier (Emmanuel Boutée)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Courier+Prime&family=Permanent+Marker&display=swap');
+
+        :root {
+            --comic-yellow: #FFD700;
+            --comic-blue: #2A4B8D;
+            --comic-red: #FF4500;
+            --comic-white: #FFFFFF;
+            --comic-border: #000000;
+            --comic-green: #4CAF50;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            background-color: #121212;
+            font-family: 'Segoe UI', sans-serif;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            width: 85%;
+            height: 80%;
+            background: var(--comic-white);
+            border: 8px solid var(--comic-border);
+            box-shadow: 15px 15px 0px var(--comic-green);
+            padding: 40px;
+            box-sizing: border-box;
+            position: relative;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .slide.active {
+            display: flex;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            0% { transform: translateY(50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        h1 {
+            font-family: 'Courier Prime', monospace;
+            font-size: 2.2rem;
+            color: var(--comic-white);
+            margin-bottom: 25px;
+            min-height: 3rem;
+            background: var(--comic-red);
+            padding: 10px 25px;
+            border: 4px solid var(--comic-border);
+            transform: rotate(-1deg);
+            display: inline-block;
+            box-shadow: 5px 5px 0px var(--comic-border);
+        }
+
+        .content {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 1.6rem;
+            line-height: 1.3;
+            color: #222;
+            max-width: 850px;
+        }
+
+        .formula-box {
+            border: 4px solid var(--comic-blue);
+            background: var(--comic-white);
+            padding: 15px;
+            margin-top: 20px;
+            font-family: 'Courier Prime', monospace;
+            font-weight: bold;
+            font-size: 1.4rem;
+            position: relative;
+        }
+
+        .formula-box::before {
+            content: "FORMULE";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: var(--comic-blue);
+            color: white;
+            padding: 2px 10px;
+            font-size: 0.9rem;
+            font-family: 'Bangers', cursive;
+        }
+
+        .credit {
+            margin-top: 30px;
+            font-family: 'Courier Prime', monospace;
+            font-size: 1rem;
+            color: #444;
+            background: var(--comic-yellow);
+            padding: 8px 15px;
+            border: 2px solid black;
+        }
+
+        .illustration {
+            position: absolute;
+            bottom: 25px;
+            right: 25px;
+            background: var(--comic-blue);
+            color: white;
+            padding: 12px;
+            font-family: 'Bangers', cursive;
+            font-size: 1.8rem;
+            border: 4px solid var(--comic-border);
+            transform: rotate(-3deg);
+            box-shadow: 4px 4px 0px black;
+        }
+
+        .progress {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Bangers', cursive;
+            color: white;
+            font-size: 1.6rem;
+            text-shadow: 2px 2px 0px black;
+        }
+
+        .hint {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            font-family: 'Bangers', cursive;
+            color: var(--comic-yellow);
+            font-size: 1.2rem;
+            animation: pulse 1s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); opacity: 0.8; }
+            to { transform: scale(1.05); opacity: 1; }
+        }
+    </style>
+</head>
+<body onclick="nextSlide()">
+
+<div class="hint" id="hint">CLIQUEZ POUR PILOTER ➜</div>
+
+<div class="slide-container" id="slideshow">
+    <!-- Slide 1 -->
+    <div class="slide active">
+        <h1 data-text="Ratios et Indicateurs"></h1>
+        <div class="content">
+            Bienvenue dans le cockpit ! Nous allons apprendre à lire les instruments pour mener votre atelier vers la victoire.
+        </div>
+        <div class="credit">Une idée de Emmanuel Boutée</div>
+        <div class="illustration">PILOTAGE !</div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide">
+        <h1 data-text="Pourquoi les Ratios ?"></h1>
+        <div class="content">
+            Ils servent à évaluer votre performance et à identifier précisément où se cachent les dysfonctionnements.
+        </div>
+        <div class="illustration">ANALYSE !</div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+        <h1 data-text="Le Rendement"></h1>
+        <div class="content">
+            C'est l'indicateur de performance financière globale. Il répond à la question : mon atelier est-il performant ?
+            <div class="formula-box">Heures Facturées / Heures de Présence</div>
+        </div>
+        <div class="illustration">RÉSULTAT !</div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide">
+        <h1 data-text="L'Utilisation"></h1>
+        <div class="content">
+            Il mesure si l'équipe est bien occupée. Ai-je assez de travail pour le nombre de compagnons présents ?
+            <div class="formula-box">Heures Productives / Heures de Présence</div>
+        </div>
+        <div class="illustration">OCCUPATION !</div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide">
+        <h1 data-text="La Productivité"></h1>
+        <div class="content">
+            C'est le retour sur production. Est-ce que mon équipe travaille efficacement sur les véhicules ?
+            <div class="formula-box">Heures Facturées / Heures Productives</div>
+        </div>
+        <div class="illustration">EFFICACITÉ !</div>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="slide">
+        <h1 data-text="Les Standards"></h1>
+        <div class="content">
+            Pour réussir, visez ces zones :<br>
+            Rendement : 95 à 115%<br>
+            Utilisation : 85 à 95%<br>
+            Productivité : 110 à 125%
+        </div>
+        <div class="illustration">CIBLES !</div>
+    </div>
+
+    <!-- Slide 7 -->
+    <div class="slide">
+        <h1 data-text="Alerte : Rendement Faible"></h1>
+        <div class="content">
+            Attention ! Cela peut venir d'un manque de travail, de données peu fiables ou de trop d'heures improductives.
+        </div>
+        <div class="illustration">VIGILANCE !</div>
+    </div>
+
+    <!-- Slide 8 -->
+    <div class="slide">
+        <h1 data-text="Alerte : Productivité"></h1>
+        <div class="content">
+            Si elle chute, vérifiez les compétences, l'outillage ou la clarté des informations sur l'O.R. !
+        </div>
+        <div class="illustration">OUTILS !</div>
+    </div>
+
+    <!-- Slide 9 -->
+    <div class="slide">
+        <h1 data-text="Indicateurs Quantitatifs"></h1>
+        <div class="content">
+            Taux horaires, nombre d'entrées par jour et C.A. pièces par heure vendue : tout compte pour gagner !
+        </div>
+        <div class="illustration">CHIFFRES !</div>
+    </div>
+
+    <!-- Slide 10 -->
+    <div class="slide">
+        <h1 data-text="La Marge Nette Horaire"></h1>
+        <div class="content">
+            C'est votre santé financière réelle :<br>
+            Taux moyen de facturation - Coût de revient horaire
+        </div>
+        <div class="illustration">PROFIT !</div>
+    </div>
+
+    <!-- Slide 11 -->
+    <div class="slide">
+        <h1 data-text="Le Pilotage Qualité"></h1>
+        <div class="content">
+            N'oubliez jamais l'humain : enquêtes de satisfaction, clients mystère et démarche qualité interne.
+        </div>
+        <div class="illustration">SMILE !</div>
+    </div>
+
+    <!-- Slide 12 -->
+    <div class="slide">
+        <h1 data-text="Management & RH"></h1>
+        <div class="content">
+            Fiches de poste, objectifs individuels et entretiens annuels sont vos leviers pour motiver l'équipe.
+        </div>
+        <div class="illustration">ÉQUIPE !</div>
+    </div>
+
+    <!-- Slide 13 -->
+    <div class="slide">
+        <h1 data-text="La Stratégie"></h1>
+        <div class="content">
+            Analysez votre parc client local et votre concurrence pour fixer des ambitions réalistes et gagnantes !
+        </div>
+        <div class="illustration">VISION !</div>
+    </div>
+
+    <!-- Slide 14 -->
+    <div class="slide">
+        <h1 data-text="Conclusion"></h1>
+        <div class="content">
+            Une gestion efficace repose sur des données fiables. Bravo, vous avez maintenant toutes les clés en main !
+        </div>
+        <div class="illustration">FIN !</div>
+    </div>
+</div>
+
+<div class="progress" id="progressText">1 / 14</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const progressText = document.getElementById('progressText');
+    const hintText = document.getElementById('hint');
+    let typingActive = false;
+
+    function typewriterEffect(element) {
+        if (!element) return;
+        const text = element.getAttribute('data-text');
+        element.innerHTML = '';
+        let index = 0;
+        typingActive = true;
+        
+        const interval = setInterval(() => {
+            if (index < text.length) {
+                element.append(text.charAt(index));
+                index++;
+            } else {
+                clearInterval(interval);
+                typingActive = false;
+            }
+        }, 45);
+    }
+
+    window.onload = () => {
+        typewriterEffect(slides.querySelector('h1'));
+    };
+
+    function nextSlide() {
+        if (typingActive) return;
+        
+        if (currentSlide < slides.length - 1) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide++;
+            slides[currentSlide].classList.add('active');
+            
+            progressText.innerText = `${currentSlide + 1} / ${slides.length}`;
+            typewriterEffect(slides[currentSlide].querySelector('h1'));
+            
+            if (currentSlide === slides.length - 1) {
+                hintText.innerText = "MISSION ACCOMPLIE";
+                hintText.style.color = "var(--comic-green)";
+            }
+        }
+    }
+</script>
+
+</body>
+</html>

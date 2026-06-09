@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Généralités - Gestion d'Atelier (Emmanuel Boutée Edition)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Courier+Prime&family=Permanent+Marker&display=swap');
+
+        :root {
+            --comic-yellow: #FFD700;
+            --comic-blue: #2A4B8D;
+            --comic-red: #FF4500;
+            --comic-white: #FFFFFF;
+            --comic-border: #000000;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            background-color: #222;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            width: 85%;
+            height: 80%;
+            background: var(--comic-white);
+            border: 8px solid var(--comic-border);
+            box-shadow: 15px 15px 0px var(--comic-blue);
+            padding: 40px;
+            box-sizing: border-box;
+            position: relative;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .slide.active {
+            display: flex;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        h1 {
+            font-family: 'Courier Prime', monospace;
+            font-size: 2.5rem;
+            color: var(--comic-red);
+            margin-bottom: 30px;
+            min-height: 3.5rem;
+            background: var(--comic-yellow);
+            padding: 10px 20px;
+            border: 4px solid var(--comic-border);
+            transform: rotate(-1.5deg);
+            display: inline-block;
+        }
+
+        .content {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 1.8rem;
+            line-height: 1.4;
+            color: var(--comic-blue);
+            max-width: 800px;
+        }
+
+        .credit {
+            margin-top: 30px;
+            font-family: 'Courier Prime', monospace;
+            font-size: 1.1rem;
+            color: #555;
+            background: #eee;
+            padding: 5px 15px;
+            border: 2px dashed black;
+        }
+
+        .illustration {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: var(--comic-red);
+            color: white;
+            padding: 15px;
+            font-family: 'Bangers', cursive;
+            font-size: 2rem;
+            border: 4px solid var(--comic-border);
+            transform: rotate(5deg);
+            box-shadow: 5px 5px 0px black;
+        }
+
+        .progress {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Bangers', cursive;
+            color: var(--comic-white);
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 0px black;
+        }
+
+        .click-hint {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-family: 'Bangers', cursive;
+            color: var(--comic-yellow);
+            animation: blink 1s infinite alternate;
+            font-size: 1.2rem;
+        }
+
+        @keyframes blink {
+            from { opacity: 0.2; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body onclick="nextSlide()">
+
+<div class="click-hint" id="hint">CLIQUEZ POUR AVANCER ➜</div>
+
+<div class="slide-container" id="slideshow">
+    <!-- Slide 1 -->
+    <div class="slide active">
+        <h1 data-text="Bienvenue à l'Atelier !"></h1>
+        <div class="content">
+            Prêt à découvrir les secrets d'une gestion d'atelier réussie ?
+        </div>
+        <div class="credit">Une idée de Emmanuel Boutée</div>
+        <div class="illustration">TOP DÉPART !</div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide">
+        <h1 data-text="Prendre du Recul"></h1>
+        <div class="content">
+            Gérer, c'est savoir s'arrêter pour observer son activité, son marché et son environnement immédiat [1].
+        </div>
+        <div class="illustration">OBSERVE !</div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+        <h1 data-text="Mesurer pour Agir"></h1>
+        <div class="content">
+            En mesurant vos performances, vous débusquez les dysfonctionnements avant qu'ils ne deviennent des problèmes [1].
+        </div>
+        <div class="illustration">CHECK !</div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide">
+        <h1 data-text="Vision Stratégique"></h1>
+        <div class="content">
+            L'après-vente se construit sur le court, moyen et long terme avec une stratégie claire et bienveillante [1, 2].
+        </div>
+        <div class="illustration">VISION !</div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide">
+        <h1 data-text="Le Prévisionnel"></h1>
+        <div class="content">
+            Établir un plan annuel et mensuel, c'est donner une boussole à toute votre équipe pour avancer sereinement [3].
+        </div>
+        <div class="illustration">BOUSSOLE !</div>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="slide">
+        <h1 data-text="L'Humain & les RH"></h1>
+        <div class="content">
+            Fiches de poste et classifications RNQSA : des outils essentiels pour que chacun trouve sa juste place [4].
+        </div>
+        <div class="illustration">ÉQUIPE !</div>
+    </div>
+
+    <!-- Slide 7 -->
+    <div class="slide">
+        <h1 data-text="Le Suivi des Objectifs"></h1>
+        <div class="content">
+            Réunions d'équipe et entretiens individuels sont les moments clés pour manager la réussite collective [4].
+        </div>
+        <div class="illustration">DIALOGUE !</div>
+    </div>
+
+    <!-- Slide 8 -->
+    <div class="slide">
+        <h1 data-text="Enjeux Économiques"></h1>
+        <div class="content">
+            Le service, c'est 20 % du chiffre d'affaires, mais c'est surtout 50 % du résultat de vos activités ! [5]
+        </div>
+        <div class="illustration">ESSENTIEL !</div>
+    </div>
+
+    <!-- Slide 9 -->
+    <div class="slide">
+        <h1 data-text="Tous Solidaires"></h1>
+        <div class="content">
+            Des compagnons au chef d'entreprise, chaque information collectée nourrit l'outil de production [6].
+        </div>
+        <div class="illustration">UNIS !</div>
+    </div>
+
+    <!-- Slide 10 -->
+    <div class="slide">
+        <h1 data-text="La Boîte à Outils"></h1>
+        <div class="content">
+            Saisie de production, outils RH et méthodes rigoureuses : voilà les clés d'un atelier performant ! [7]
+        </div>
+        <div class="illustration">BRAVO !</div>
+    </div>
+</div>
+
+<div class="progress" id="progressText">1 / 10</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const progressText = document.getElementById('progressText');
+    const hint = document.getElementById('hint');
+    let isTyping = false;
+
+    function typeWriter(element) {
+        if (!element) return;
+        const text = element.getAttribute('data-text');
+        element.innerHTML = '';
+        let i = 0;
+        isTyping = true;
+        
+        const timer = setInterval(() => {
+            if (i < text.length) {
+                element.append(text.charAt(i));
+                i++;
+            } else {
+                clearInterval(timer);
+                isTyping = false;
+            }
+        }, 50);
+    }
+
+    // Lancement du premier titre
+    window.onload = () => {
+        typeWriter(slides.querySelector('h1'));
+    };
+
+    function nextSlide() {
+        // On ne change pas de slide si on est au dernier ou si une animation est en cours
+        if (currentSlide >= slides.length - 1 || isTyping) {
+            if (currentSlide >= slides.length - 1) {
+                hint.innerText = "FIN DE LA PRÉSENTATION";
+                hint.style.color = "white";
+            }
+            return;
+        }
+
+        slides[currentSlide].classList.remove('active');
+        currentSlide++;
+        slides[currentSlide].classList.add('active');
+        
+        // Mise à jour de la numérotation
+        progressText.innerText = `${currentSlide + 1} / ${slides.length}`;
+        
+        // Effet machine à écrire sur le nouveau titre
+        const title = slides[currentSlide].querySelector('h1');
+        typeWriter(title);
+
+        // Cacher le hint au dernier slide
+        if (currentSlide === slides.length - 1) {
+            hint.innerHTML = "🏁";
+        }
+    }
+</script>
+
+</body>
+</html>

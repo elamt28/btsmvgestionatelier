@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terminologie des Heures - Gestion d'Atelier (Emmanuel Boutée)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Courier+Prime&family=Permanent+Marker&display=swap');
+
+        :root {
+            --comic-yellow: #FFD700;
+            --comic-blue: #2A4B8D;
+            --comic-red: #FF4500;
+            --comic-white: #FFFFFF;
+            --comic-border: #000000;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            background-color: #1a1a1a;
+            font-family: 'Segoe UI', sans-serif;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            width: 85%;
+            height: 80%;
+            background: var(--comic-white);
+            border: 8px solid var(--comic-border);
+            box-shadow: 15px 15px 0px var(--comic-red);
+            padding: 40px;
+            box-sizing: border-box;
+            position: relative;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .slide.active {
+            display: flex;
+            animation: comicBounce 0.4s ease-out;
+        }
+
+        @keyframes comicBounce {
+            0% { transform: scale(0.8) rotate(3deg); opacity: 0; }
+            70% { transform: scale(1.05) rotate(-1deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        h1 {
+            font-family: 'Courier Prime', monospace;
+            font-size: 2.2rem;
+            color: var(--comic-white);
+            margin-bottom: 30px;
+            min-height: 3rem;
+            background: var(--comic-blue);
+            padding: 10px 25px;
+            border: 4px solid var(--comic-border);
+            transform: rotate(-1deg);
+            display: inline-block;
+            box-shadow: 5px 5px 0px var(--comic-border);
+        }
+
+        .content {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 1.7rem;
+            line-height: 1.3;
+            color: #333;
+            max-width: 850px;
+        }
+
+        .credit {
+            margin-top: 30px;
+            font-family: 'Courier Prime', monospace;
+            font-size: 1rem;
+            color: #444;
+            background: var(--comic-yellow);
+            padding: 8px 15px;
+            border: 2px solid black;
+            font-weight: bold;
+        }
+
+        .illustration {
+            position: absolute;
+            bottom: 25px;
+            right: 25px;
+            background: var(--comic-yellow);
+            color: black;
+            padding: 12px;
+            font-family: 'Bangers', cursive;
+            font-size: 1.8rem;
+            border: 4px solid var(--comic-border);
+            transform: rotate(4deg);
+            box-shadow: 4px 4px 0px black;
+        }
+
+        .progress {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Bangers', cursive;
+            color: white;
+            font-size: 1.6rem;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0px black;
+        }
+
+        .hint {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            font-family: 'Bangers', cursive;
+            color: var(--comic-yellow);
+            font-size: 1.2rem;
+            animation: pulse 1s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); opacity: 0.7; }
+            to { transform: scale(1.1); opacity: 1; }
+        }
+
+        .math-box {
+            border: 3px dashed var(--comic-blue);
+            padding: 15px;
+            margin-top: 15px;
+            background: #f9f9f9;
+            font-size: 1.4rem;
+        }
+    </style>
+</head>
+<body onclick="nextSlide()">
+
+<div class="hint" id="hint">CLIQUEZ POUR CONTINUER ➜</div>
+
+<div class="slide-container" id="slideshow">
+    <!-- Slide 1 -->
+    <div class="slide active">
+        <h1 data-text="La Terminologie des Heures"></h1>
+        <div class="content">
+            C'est parti ! Ensemble, découvrons comment identifier et compter chaque minute de votre talent à l'atelier.
+        </div>
+        <div class="credit">Une idée de Emmanuel Boutée</div>
+        <div class="illustration">BIENVENUE !</div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide">
+        <h1 data-text="Pourquoi compter ?"></h1>
+        <div class="content">
+            L'objectif est simple : identifier les heures générées par chaque compagnon sur une année, du plus gros volume au plus petit.
+        </div>
+        <div class="illustration">OBJECTIF !</div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+        <h1 data-text="Les Heures Achetées"></h1>
+        <div class="content">
+            Ce sont les heures payées figurant sur le bulletin de paie. Sur une base de 35h, cela représente :
+            <div class="math-box">35h x 52 semaines = 1 820 heures / an</div>
+        </div>
+        <div class="illustration">LE TOTAL !</div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide">
+        <h1 data-text="Ça monte ou ça descend ?"></h1>
+        <div class="content">
+            Le 13ème mois et les heures sup' augmentent ce total. Les congés sans solde ou la maladie le diminuent.
+        </div>
+        <div class="illustration">VARIATIONS !</div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide">
+        <h1 data-text="Les Heures de Présence"></h1>
+        <div class="content">
+            C'est le temps réel où l'équipe est sur le site de production.
+            <div class="math-box">Heures Achetées - Absences Payées</div>
+        </div>
+        <div class="illustration">SUR PLACE !</div>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="slide">
+        <h1 data-text="Les Absences Payées"></h1>
+        <div class="content">
+            Congés, jours fériés, formations ou délégations... Le repos et l'apprentissage font partie de la vie de l'atelier !
+        </div>
+        <div class="illustration">REPOS !</div>
+    </div>
+
+    <!-- Slide 7 -->
+    <div class="slide">
+        <h1 data-text="Comment suivre tout ça ?"></h1>
+        <div class="content">
+            Le bulletin de paie suit les heures achetées, tandis que le pointage (manuel ou logiciel) suit votre présence quotidienne.
+        </div>
+        <div class="illustration">OUTILS !</div>
+    </div>
+
+    <!-- Slide 8 -->
+    <div class="slide">
+        <h1 data-text="Les Heures Productives"></h1>
+        <div class="content">
+            C'est le cœur de votre métier : le temps passé à travailler sur les Ordres de Réparation (Clients, Garantie ou Cessions).
+        </div>
+        <div class="illustration">ACTION !</div>
+    </div>
+
+    <!-- Slide 9 -->
+    <div class="slide">
+        <h1 data-text="Le Support : l'O.R."></h1>
+        <div class="content">
+            L'Ordre de Réparation est essentiel pour collecter les besoins du client et suivre les flux de production avec qualité.
+        </div>
+        <div class="illustration">NOTRE BIBLE !</div>
+    </div>
+
+    <!-- Slide 10 -->
+    <div class="slide">
+        <h1 data-text="Heures Improductives"></h1>
+        <div class="content">
+            Elles ne génèrent pas de CA (entretien, retouches, manque de travail) mais il est crucial de les suivre pour s'améliorer !
+        </div>
+        <div class="illustration">À SURVEILLER !</div>
+    </div>
+
+    <!-- Slide 11 -->
+    <div class="slide">
+        <h1 data-text="Les Heures Perdues"></h1>
+        <div class="content">
+            Invisibles mais réelles : vestiaires, pauses libres ou ergonomie... On les calcule par déduction pour optimiser l'atelier.
+        </div>
+        <div class="illustration">L'INVISIBLE !</div>
+    </div>
+
+    <!-- Slide 12 -->
+    <div class="slide">
+        <h1 data-text="Les Heures Vendues"></h1>
+        <div class="content">
+            C'est notre résultat final ! Elles sont le fruit de votre travail productif facturé au client ou au constructeur.
+        </div>
+        <div class="illustration">VICTOIRE !</div>
+    </div>
+
+    <!-- Slide 13 -->
+    <div class="slide">
+        <h1 data-text="La Clé : la Fiabilité"></h1>
+        <div class="content">
+            Une gestion efficace repose sur la précision de vos saisies. Des données fiables, c'est un atelier qui gagne !
+        </div>
+        <div class="illustration">BRAVO !</div>
+    </div>
+</div>
+
+<div class="progress" id="progressText">1 / 13</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const progressText = document.getElementById('progressText');
+    const hintText = document.getElementById('hint');
+    let typingActive = false;
+
+    function typewriterEffect(element) {
+        const text = element.getAttribute('data-text');
+        element.innerHTML = '';
+        let index = 0;
+        typingActive = true;
+        
+        const interval = setInterval(() => {
+            if (index < text.length) {
+                element.append(text.charAt(index));
+                index++;
+            } else {
+                clearInterval(interval);
+                typingActive = false;
+            }
+        }, 50);
+    }
+
+    // Premier déclenchement
+    window.onload = () => {
+        typewriterEffect(slides.querySelector('h1'));
+    };
+
+    function nextSlide() {
+        if (typingActive) return;
+        
+        if (currentSlide < slides.length - 1) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide++;
+            slides[currentSlide].classList.add('active');
+            
+            progressText.innerText = `${currentSlide + 1} / ${slides.length}`;
+            typewriterEffect(slides[currentSlide].querySelector('h1'));
+            
+            if (currentSlide === slides.length - 1) {
+                hintText.innerText = "FIN DU MODULE";
+                hintText.style.color = "var(--comic-red)";
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
